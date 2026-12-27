@@ -525,7 +525,7 @@ BaseState:
 			} else {
 				token(Punctuation)
 			}
-		case ' ', '\n', '\r', '\t', '\b', '\v', '\f':
+		case ' ', '\n', '\r', '\t', '\v', '\f':
 			goto Whitespace
 		case '.':
 			goto PossibleNumber
@@ -631,7 +631,7 @@ BaseState:
 			case unicode.IsLetter(r):
 				i += w - 1
 				goto Word
-			case unicode.IsControl(r) || unicode.IsSpace(r):
+			case unicode.IsSpace(r):
 				i += w - 1
 				goto Whitespace
 			default:
@@ -1501,7 +1501,7 @@ Whitespace:
 		c := s[i]
 		i++
 		switch c {
-		case ' ', '\n', '\r', '\t', '\b', '\v', '\f':
+		case ' ', '\n', '\r', '\t', '\v', '\f':
 			// whitespace!
 		case 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm',
 			'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
@@ -1518,7 +1518,7 @@ Whitespace:
 			goto BaseState
 		default:
 			r, w := utf8.DecodeRuneInString(s[i-1:])
-			if !unicode.IsSpace(r) && !unicode.IsControl(r) {
+			if !unicode.IsSpace(r) {
 				i--
 				token(Whitespace)
 				goto BaseState

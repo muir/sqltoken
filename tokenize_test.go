@@ -365,13 +365,14 @@ var commonCases = []Tokens{
 	},
 	{
 		{Type: Word, Text: "c50"},
-		{Type: Whitespace, Text: " \x00"},
+		{Type: Whitespace, Text: " "},
+		{Type: Other, Text: "\x00"},
 	},
 	{
 		{Type: Word, Text: "c51"},
 		{Type: Whitespace, Text: " "},
 		{Type: Word, Text: "x"},
-		{Type: Whitespace, Text: "\x00"},
+		{Type: Other, Text: "\x00"},
 	},
 	{
 		{Type: Comment, Text: "-- c52\n"},
